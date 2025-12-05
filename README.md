@@ -1,293 +1,95 @@
-<div align="center">
-  <img src="https://i.postimg.cc/4djrcJXx/logo.png" alt="Starter kit logo" width="200"/>
+☕ Cafe Order System: AI-Integrated (Laravel, Filament, Livewire, Reverb, Gemini AI)
 
-  [![Latest Version on Packagist](https://img.shields.io/packagist/v/riodwanto/superduper-filament-starter-kit.svg?style=flat-square)](https://packagist.org/packages/riodwanto/superduper-filament-starter-kit)
-  [![Laravel](https://github.com/riodwanto/superduper-filament-starter-kit/actions/workflows/laravel.yml/badge.svg)](https://github.com/riodwanto/superduper-filament-starter-kit/actions/workflows/laravel.yml)
-    [![Total Downloads](https://img.shields.io/packagist/dt/riodwanto/superduper-filament-starter-kit.svg?style=flat-square)](https://packagist.org/packages/riodwanto/superduper-filament-starter-kit)
-</div>
+🎯 Ringkasan Proyek
 
-<p align="center">
-    A starting point to create your next Filament 3 💡 app. With pre-installed plugins, pre-configured, and custom page. So you don't start all over again.
-</p>
+Sistem pemesanan kafe online yang modern dan responsif, dibangun di atas ekosistem Laravel. Proyek ini menonjolkan penggunaan Filament untuk dasbor admin yang efisien dan integrasi AI Assistant berbasis Google Gemini API yang cerdas, serta fitur Real-time untuk pengalaman pengguna yang mulus.
 
----
+🚀 Tumpukan Teknologi (Tech Stack)
 
-### ✨ Features
+| Kategori | Teknologi | Peran |
+| :--- | :--- | :--- |
+| **Backend Framework** | **Laravel (PHP)** | Logika inti aplikasi, API handling, Job Queues, dan integrasi database. |
+| **Admin Dashboard** | **Filament** | Panel admin CRUD untuk manajemen Menu, Pesanan, Kasir, dan KDS (Kitchen Display System). |
+| **Frontend UI** | **Tailwind CSS** | Kerangka kerja CSS untuk desain yang responsif, modern, dan cepat. |
+| **Interaktivitas** | **Livewire** | Interaksi real-time di frontend (Keranjang & Chatbot) tanpa full page refresh. |
+| **Real-time** | **Laravel Reverb** | WebSocket server untuk notifikasi instan (Pesanan Masuk, Status Berubah) tanpa polling. |
+| **Database** | **MySQL** | Penyimpanan data utama (Produk, Pesanan, Pengguna). |
+| **AI Assistant** | **Google Gemini API** | Model AI sebagai asisten pelanggan/kasir virtual (diproses via Job Queue). |
 
-* 🛡️ **User & Access Management**
+🌟 Fitur Utama
 
-  * [Filament Shield](#plugins-used) for comprehensive role-based access control
-  * 👥 Multiple user roles with granular permissions
-  * 🔐 Secure authentication workflows
-  * 🧑‍💼 **User impersonation** feature for admins
+### 1. Sistem Pemesanan Frontend (Tailwind + Livewire)
 
-* 👤 **Profile & User Experience**
+*   **Menu Interaktif**: Tampilan menu yang clean dengan filter kategori dan pencarian real-time.
+*   **Keranjang Real-time**: Pengelolaan item keranjang belanja yang instan.
+*   **Checkout Sederhana**: Pelanggan memesan via HP, mendapatkan "Nomor Antrian/Meja", dan status awal "Pending Payment".
 
-  * 👨🏻‍🦱 Customizable profile page from [Filament Breezy](#plugins-used)
-  * 🌙 Dark/light mode switching
-  * 🎭 Personalized user dashboard
-  * 🧩 Updated panel footer and various UI/UX enhancements
+### 2. Sistem Pembayaran & Kasir (Tradisional)
 
-* 🎨 **Theme & UI Customization**
+*   **Bayar di Kasir**: Alur pembayaran tetap dilakukan secara fisik di kasir untuk mengurangi kompleksitas gateway pembayaran.
+*   **Cashier Approval**: Pesanan yang masuk dari HP pelanggan **TIDAK** langsung muncul di dapur. Kasir harus memverifikasi pembayaran terlebih dahulu dan menekan "Terima Pesanan".
+*   **Keamanan Anti-Spam**:
+    *   **Blokir Meja**: Admin dapat memblokir input dari QR Code meja tertentu jika terdeteksi spam.
+    *   **Fingerprinting**: Pembatasan pesanan berdasarkan perangkat untuk mencegah "boom order".
 
-  * 🖼️ Theme settings for panel colors and layout preferences
-  * 🧩 Modular design for easy extension
-  * 🎚️ Responsive interface for all devices
-  * 🪶 Improved site logo functionality
+### 3. Kitchen Display System (KDS) & Bar Display
 
-* 🌐 **Content Management**
+*   **Tampilan Khusus Dapur**: Layar real-time (bukan sekadar tabel admin) yang menampilkan tiket pesanan yang *sudah dibayar*.
+*   **Pemisahan Stasiun**: Pesanan otomatis dipisah berdasarkan kategori: "Minuman" ke layar Bar, "Makanan" ke layar Dapur.
+*   **Manajemen Status**: Koki/Barista cukup menekan satu tombol "Selesai" untuk mengubah status pesanan menjadi "Ready to Serve" dan menotifikasi pelayan/pelanggan.
 
-  * 📝 **Blog module improvements** — stats, author filtering, and status tracking
-  * 🖼️ Banner management system
-  * 📅 Event scheduling capabilities
+### 4. AI Assistant (Integrasi Gemini API + Job Queues)
 
-* 📊 **Media & Menu Management**
+*   **Virtual Waiter**: Menjawab pertanyaan seputar menu, rekomendasi, dan jam operasional.
+*   **Smart Ordering**: AI dapat memproses pesanan dari bahasa natural (misal: "Saya mau kopi susu gula aren satu dan pisang goreng dua").
+*   **Non-Blocking**: Pemrosesan AI menggunakan **Laravel Queues (Database Driver)** agar UI pengguna tidak lemot saat menunggu respons dari Google Gemini.
 
-  * 🌌 Complete media library with [Filament Spatie Media](#plugins-used)
-  * 🖼️ Image optimization and thumbnails
-  * 📂 Easy upload and organization
-  * 📋 **Enhanced menu builder** — more locations and configuration options
+### 5. Dasbor Administrasi (Filament)
 
-* ⚙️ **System & Site Configuration**
+*   **Manajemen Menu Lengkap**: CRUD Produk, Kategori, Stok.
+*   **Laporan Penjualan**: Grafik pendapatan harian/bulanan.
+*   **Manajemen Meja**: Generate QR Code untuk meja dan status meja (Kosong/Terisi).
 
-  * 🧭 **Clustered site settings** and new site editor page
-  * 🧰 Developer-friendly tools and utilities
-  * 🧾 Improved security headers, new middleware, and log channels
+🗄️ Arsitektur Alur Kerja
 
-* 🌍 **Localization & Translation**
+**A. Alur Pemesanan (Aman & Efisien)**
 
-  * 🅻 Powerful Lang Generator tool
-  * 🔄 **Updated translation system** and generator improvements
-  * 🌐 Multi-language support for global applications
+1.  **Scan & Order**: Pelanggan scan QR Meja -> Pilih Menu -> Checkout (Status: *Pending Payment*).
+2.  **Verifikasi Kasir**: Notifikasi masuk ke POS Kasir. Kasir terima uang -> Klik "Approve" (Status: *Paid/Preparing*).
+3.  **Real-time KDS**: Pesanan otomatis muncul di layar Dapur/Bar via WebSocket (Laravel Reverb).
+4.  **Updates**: Saat dapur selesai masak, notifikasi dikirim ke Pelayan/HP Pelanggan.
 
-* 📧 **Email & Notifications**
+⚙️ Persiapan Lokal (Langkah Singkat)
 
-  * 💌 Configure mail settings on the fly
-  * 📨 Customizable email templates
-  * 🔔 User notification system
-
-* 🧠 **Analytics & Insights**
-
-  * 📈 Laravel Trend integration for data visualization
-  * 📊 Traffic and user analytics
-  * 📬 **Contact Us stats** dashboard widget
-
-* 🛠️ **Developer Experience**
-
-  * ⚡ Optimized performance out of the box
-  * 📝 Code editor integration
-  * 📚 **Docs Plugin integration**
-  * 🧪 Enhanced `afterSave` hooks and visibility suffix actions
-  * 🚀 **New `superduper` commands:**
-
+1.  **Clone Repository**:
     ```bash
-    php artisan superduper:setup
-    php artisan superduper:permissions
+    git clone [repository-url]
+    cd cafe-order-system
     ```
 
-  * 🐞 Various bug fixes and styling improvements
-
-[Version Releases](https://github.com/riodwanto/superduper-filament-starter-kit/releases)
-
----
-
-#### Getting Started
-
-Create project with composer:
-
-```bash
-composer create-project riodwanto/superduper-filament-starter-kit
-
-cd superduper-filament-starter-kit
-```
-
-Install dependencies:
-
-```bash
-composer install && npm install
-```
-
-Setup your project easily using:
-
-```bash
-php artisan superduper:setup
-```
-
-Or use quick install with defaults:
-
-```bash
-php artisan superduper:setup --default
-```
-
-Start your development server:
-
-```bash
-php artisan serve
-npm run dev
-```
-
-Or manually:
-
-Setup your env:
-
-```bash
-cp .env.example .env
-```
-
-Run migration & seeder:
-
-```bash
-php artisan migrate
-php artisan db:seed
-```
-
-<p align="center">or</p>
-
-```bash
-php artisan migrate:fresh --seed
-```
-
-Generate Shield permissions & policies:
-
-```bash
-php artisan shield:generate --all
-```
-
-One Liner:
-
-```bash
-php artisan migrate && php artisan db:seed && php artisan shield:generate --all
-```
-
-[Important] Bind permissions to roles:
-
-```bash
-php artisan db:seed --class=PermissionsSeeder
-```
-
-Generate key:
-
-```bash
-php artisan key:generate
-```
-
-Storage Link:
-
-```bash
-php artisan storage:link
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Build :
-
-```bash
-npm run dev
-OR
-npm run build
-```
-
-Start development server:
-
-```bash
-php artisan serve
-```
-
-Now you can access with `/admin` path, using:
-
-```bash
-email: superadmin@starter-kit.com
-password: superadmin
-```
-
-#### Performance
-
-*It's recommend to run below command as suggested in [Filament Documentation](https://filamentphp.com/docs/3.x/panels/installation#improving-filament-panel-performance) for improving panel perfomance.*
-
-```bash
-php artisan icons:cache
-```
-
-Please see this [Improving Filament panel performance](https://filamentphp.com/docs/3.x/panels/installation#improving-filament-panel-performance) documentation for further improvement
-
-#### Language Generator
-
-This project include lang generator.
-
-```bash
-php artisan superduper:lang-translate [from] [to]
-```
-
-Generator will look up files inside folder `[from]`. Get all variables inside the file; create a file and translate using `translate.googleapis.com`.
-
-This is what the translation process looks like.
-
-```bash
-❯ php artisan superduper:lang-translate en fr es
-
- 🔔 Translate to 'fr'
- 3/3 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100% -- ✅
-
- 🔔 Translate to 'es'
- 1/3 [▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░]  33% -- 🔄 Processing: page.php
-```
-
-##### Usage example
-
-* Single output
-
-```bash
-php artisan superduper:lang-translate en fr
-```
-
-* Multiple output
-
-```bash
-php artisan superduper:lang-translate en es ar fr pt-PT pt-BR zh-CN zh-TW
-```
-
-###### If you are using json translation
-
-```bash
-php artisan superduper:lang-translate en fr --json
-```
-  
-#### Plugins
-
-These are [Filament Plugins](https://filamentphp.com/plugins) use for this project.
-
-| **Plugin**                                                                                          | **Author**                                          |
-| :-------------------------------------------------------------------------------------------------- | :-------------------------------------------------- |
-| [Filament Spatie Media Library](https://github.com/filamentphp/spatie-laravel-media-library-plugin) | [Filament Official](https://github.com/filamentphp)   |
-| [Filament Spatie Settings](https://github.com/filamentphp/spatie-laravel-settings-plugin)           | [Filament Official](https://github.com/filamentphp)   |
-| [Filament Spatie Tags](https://github.com/filamentphp/spatie-laravel-tags-plugin)                   | [Filament Official](https://github.com/filamentphp)   |
-| [Shield](https://github.com/bezhanSalleh/filament-shield)                                           | [bezhansalleh](https://github.com/bezhansalleh)     |
-| [Exceptions](https://github.com/bezhansalleh/filament-exceptions)                                   | [bezhansalleh](https://github.com/bezhansalleh)     |
-| [Breezy](https://github.com/jeffgreco13/filament-breezy)                                            | [jeffgreco13](https://github.com/jeffgreco13)       |
-| [Logger](https://github.com/z3d0x/filament-logger)                                                  | [z3d0x](https://github.com/z3d0x)                   |
-| [Ace Code Editor](https://github.com/riodwanto/filament-ace-editor)                                 | [riodwanto](https://github.com/riodwanto)           |
-| [Filament media manager](https://github.com/tomatophp/filament-media-manager)                       | [tomatophp](https://github.com/tomatophp)           |
-| [Filament Menu Builder](https://github.com/datlechin/filament-menu-builder)                         | [datlechin](https://github.com/datlechin)           |
-
-#### Plugins Recommendation
-
-Other recommendations for your starter, in my personal opinion:
-
-* [Rupadana - API Resources](https://filamentphp.com/plugins/rupadana-api-service) : Generate API for your Resources.
-* [Bezhan Salleh - Language Switch](https://filamentphp.com/plugins/bezhansalleh-language-switch) : Zero config Language Switcher plugin for Filament Panels.
-* [Kenepa - Resource Lock](https://filamentphp.com/plugins/kenepa-resource-lock) : Resource locking when other user begins editing a resource.
-* [Ralph J. Smit - Components](https://filamentphp.com/plugins/ralphjsmit-components) : A collection of handy components.
-* [Tapp Network - Laravel Auditing](https://filamentphp.com/plugins/tapp-network-laravel-auditing) : Resource locking when other user begins editing a resource.
-* [Shuvro Roy - Spatie Laravel Health](https://filamentphp.com/plugins/shuvroroy-spatie-laravel-health) : Health monitoring for Filament.
-
-<a href="https://buymeacoffee.com/riodewanto" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
-
-### License
-
-Filament Starter is provided under the [MIT License](LICENSE.md).
-
-If you discover a bug, please [open an issue](https://github.com/riodwanto/superduper-filament-starter-kit/issues).
+2.  **Instalasi Dependensi**:
+    ```bash
+    composer install
+    npm install && npm run build
+    ```
+
+3.  **Konfigurasi Environment**:
+    *   Salin `.env.example` ke `.env`.
+    *   Atur koneksi DB.
+    *   Isi `GEMINI_API_KEY`.
+    *   Atur `QUEUE_CONNECTION=database`
+    *   Atur konfigurasi Reverb (WebSocket).
+
+4.  **Setup Database & Reverb**:
+    ```bash
+    php artisan migrate --seed
+    php artisan reverb:start
+    php artisan queue:work
+    ```
+
+5.  **Jalankan Server**:
+    ```bash
+    php artisan serve
+    ```
+
+Akses dasbor admin di `http://127.0.0.1:8000/admin` dan frontend di `http://127.0.0.1:8000`.
